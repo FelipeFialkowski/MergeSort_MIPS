@@ -100,6 +100,18 @@ addi $t3, $t3, 1 #ultimo-inicio+1
 addi $t4, $zero, 0 #k=0
 
 
+# $t2 = tamanho
+sll  $t3, $t2, 2     # $t3 = tamanho * 4
+add  $t3, $s1, $t3   # $t3 = endereço de vetorAux[tamanho]
+
+# Para ler esse elemento:
+lw   $t4, 0($t3)
+
+# Para escrever nele, por exemplo, o valor de $t4:
+sw   $t4, 0($t3)
+
+
+
 j fim
 
 fim:
