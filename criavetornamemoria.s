@@ -63,6 +63,19 @@ mergesort:
   sw $t3, 16($fp)#guardando valor do meio
 
    #COLOCAR AQUI AS CHAMADAS RECURSIVAS
+   #chamada inicio, meio
+   lw $a0, 0($fp) #indice inicial
+   lw $a1, 16($fp) #indice meio
+   jal mergesort
+
+  #chamada meio+1, fim
+   lw $t0, 16($fp) #passa meio pra t0, não poluindo
+   addi $a0, $t0, 1 #meio+1
+   lw $a1, 4($fp)
+   jal mergesort    
+   
+   jal mergesort
+   
   
   
 #retorno da função
