@@ -99,6 +99,41 @@ sub $t3, $t2, $t0 #ultimo - inicio
 addi $t3, $t3, 1 #ultimo-inicio+1
 addi $t4, $zero, 0 #k=0
 
+#abrindo for (int k = 0; k < tamanho; k++)
+intercala_for:
+slt $t5, $t3, $t4
+beq $t5, $zero, intercala_fim_for
+
+#intercala if1
+#verifica j>fim, slt faz  1 se a<b
+slt $t5, $t1, $t2
+beq $t5, $zero, if_sim
+j_verifica_dois
+verifica_if_dois:
+#verifica i<=meio
+slt $t5, $t2, $t1
+beq $t5, $zero, and
+j fim_if
+#verifica vetor[i] <= vetor[j]
+sll $t5, $t0, 2
+lw $t6, 0($t5) #t6 recebe valor no endereço de i vezes 4
+sll $t5, $t1, 2
+lw $t7, 0($t5) #t7 recebe valor de j
+
+slt $t5, $t7, $t6 #verifica de vamo
+beq $t5, $zero, dentro_if
+j fim_if
+
+dentro_if:
+
+beq $t5, $zero, dentro_if:
+dentro_if:
+
+fim_if:
+
+#intercala_for+1
+addi $t4, $t4 1
+j intercala_for
 
 # $t2 = tamanho
 sll  $t3, $t2, 2     # $t3 = tamanho * 4
