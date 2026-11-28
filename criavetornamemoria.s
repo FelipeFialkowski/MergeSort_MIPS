@@ -76,7 +76,11 @@ mergesort:
    
    jal mergesort
    
-  
+  #intercala
+     lw $a0, 0($fp) #indice inicial
+     lw $a1, 16($fp) #indice meio
+     lw $a1, 4($fp)
+
   
 #retorno da função
 retorno:
