@@ -110,6 +110,47 @@ lw   $t4, 0($t3)
 # Para escrever nele, por exemplo, o valor de $t4:
 sw   $t4, 0($t3)
 
+#como a IA faz o primieiro if fo for
+
+# if (j > fim)
+slt  $t5, $t2, $t1       # $t5 = (fim < j)
+beq  $t5, $zero, verifica_i
+
+# j > fim: condição verdadeira
+j    condicao_verdadeira
+
+verifica_i:
+# i <= meio equivale a !(meio < i)
+slt  $t5, $t3, $t0       # $t5 = (meio < i)
+beq  $t5, $zero, compara_valores
+
+# i > meio: condição falsa
+j    condicao_falsa
+
+compara_valores:
+# $t6 = vetor[i]
+sll  $t6, $t0, 2
+add  $t6, $s0, $t6
+lw   $t6, 0($t6)
+
+# $t7 = vetor[j]
+sll  $t7, $t1, 2
+add  $t7, $s0, $t7
+lw   $t7, 0($t7)
+
+# vetor[i] <= vetor[j] equivale a !(vetor[j] < vetor[i])
+slt  $t5, $t7, $t6
+beq  $t5, $zero, condicao_verdadeira
+
+condicao_falsa:
+    # código quando a condição é falsa
+    j    fim_condicao
+
+condicao_verdadeira:
+    # código quando a condição é verdadeira
+
+fim_condicao:
+
 
 
 j fim
