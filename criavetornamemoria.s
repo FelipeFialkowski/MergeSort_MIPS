@@ -71,16 +71,14 @@ mergesort:
   #chamada meio+1, fim
    lw $t0, 16($fp) #passa meio pra t0, não poluindo
    addi $a0, $t0, 1 #meio+1
-   lw $a1, 4($fp)
+   lw $a1, 4($fp)#indice fim
    jal mergesort    
    
-   jal mergesort
+  lw $a0, 0($fp) #indice inicial
+  lw $a1, 16($fp) #indice meio
+  lw $a2, 4($fp)#indice fim
+  jal intercala:
    
-  #intercala
-     lw $a0, 0($fp) #indice inicial
-     lw $a1, 16($fp) #indice meio
-     lw $a1, 4($fp)
-
   
 #retorno da função
 retorno:
@@ -91,6 +89,15 @@ addi $sp, $fp, 20 ##liberar espaço do -20
 addi $fp, $t0, 0 #restaurar o ultimo fp
 jr $ra #retornar
 
+#INTERCALA
+intercala:
+
+addi $t0, $a0, 0 #i = inicio
+addi  $t1, $a1, 1 #j = meio
+addi $t2, $a2, 0 #ultimo indice
+sub $t3, $t2, $t0 #ultimo - inicio
+addi $t3, $t3, 1 #ultimo-inicio+1
+addi $t4, $zero, 0 #k=0
 
 
 j fim
