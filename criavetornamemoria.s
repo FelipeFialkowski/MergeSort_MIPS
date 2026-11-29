@@ -135,7 +135,7 @@ escolhedireita:  ]#vetorAux[k] = vetor[i]; i++;
 sll $t5, $t4, 2
 add $t5, $s1, $t5
 #copiar vetor pro auxiliar
-lw $t6, 0($t5)
+sw $t6, 0($t5)
 #incrementar i
 addi $t0, $t0, i
 j incrementark
