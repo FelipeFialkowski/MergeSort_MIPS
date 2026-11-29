@@ -77,7 +77,7 @@ mergesort:
   lw $a0, 0($fp) #indice inicial
   lw $a1, 16($fp) #indice meio
   lw $a2, 4($fp)#indice fim
-  jal intercala:
+  jal intercala
    
   
 #retorno da função
@@ -101,90 +101,58 @@ addi $t4, $zero, 0 #k=0
 
 #abrindo for (int k = 0; k < tamanho; k++)
 intercala_for:
-slt $t5, $t3, $t4
+slt $t5, $t4, $t3
 beq $t5, $zero, intercala_fim_for
 
 #intercala if1
 #verifica j>fim, slt faz  1 se a<b
-slt $t5, $t1, $t2
-beq $t5, $zero, if_sim
-j_verifica_dois
-verifica_if_dois:
-#verifica i<=meio
 slt $t5, $t2, $t1
-beq $t5, $zero, and
-j fim_if
+beq $t5, $zero, intercala_esquerda
+verifica_if_dois:
+
+#verifica i<=meio, a1 ainda guarda o meio, ent da pra usar ele aq
+slt $t5, $a1, $t0
+bne $t5, $zero, intercala_esquerda
+
 #verifica vetor[i] <= vetor[j]
+#recuperando valor de v[i]
 sll $t5, $t0, 2
+add $t5, $s0, $t5 #soma o endereço inicial do vetor, q ta em s0
 lw $t6, 0($t5) #t6 recebe valor no endereço de i vezes 4
-sll $t5, $t1, 2
-lw $t7, 0($t5) #t7 recebe valor de j
 
-slt $t5, $t7, $t6 #verifica de vamo
-beq $t5, $zero, dentro_if
-j fim_if
+#recuperando valor de v[j]
+sll $t7, $t1, 2
+add $t7, $s0, $t7
+lw $t7, 0($t7) #t7 recebe valor de j
+#vetor[j] < vetor[i]
+slt $t9, $t8, $t6
+bne $t9, $zero, escolhedireita #if
+j escolheesquerda: #else
 
-dentro_if:
 
-beq $t5, $zero, dentro_if:
-dentro_if:
+escolhedireita:  ]#vetorAux[k] = vetor[i]; i++;
+#acessa auxiliar
+sll $t5, $t4, 2
+add $t5, $s1, $t5
+#copiar vetor pro auxiliar
+lw $t6, 0($t5)
+#incrementar i
+addi $t0, $t0, i
+j incrementark
 
-fim_if:
+escolheesquerda: #vetorAux[k] = vetor[j]; j++;
+#mesma coisa mas mas usando j ao inves de i
+#acessa auxiliar[k]
+sll $t5, $t4, 2
+add $t5, $s1, $t5
+#copia vetor[j] para auxiliar[k]
+sw $t8, 0($t5)
+#avança j
+addi $t1, $t1, 1
+incrementa k:
+addi $t4, $t4, 1
+j intercala for
 
-#intercala_for+1
-addi $t4, $t4 1
-j intercala_for
-
-# $t2 = tamanho
-sll  $t3, $t2, 2     # $t3 = tamanho * 4
-add  $t3, $s1, $t3   # $t3 = endereço de vetorAux[tamanho]
-
-# Para ler esse elemento:
-lw   $t4, 0($t3)
-
-# Para escrever nele, por exemplo, o valor de $t4:
-sw   $t4, 0($t3)
-
-#como a IA faz o primieiro if fo for
-
-# if (j > fim)
-slt  $t5, $t2, $t1       # $t5 = (fim < j)
-beq  $t5, $zero, verifica_i
-
-# j > fim: condição verdadeira
-j    condicao_verdadeira
-
-verifica_i:
-# i <= meio equivale a !(meio < i)
-slt  $t5, $t3, $t0       # $t5 = (meio < i)
-beq  $t5, $zero, compara_valores
-
-# i > meio: condição falsa
-j    condicao_falsa
-
-compara_valores:
-# $t6 = vetor[i]
-sll  $t6, $t0, 2
-add  $t6, $s0, $t6
-lw   $t6, 0($t6)
-
-# $t7 = vetor[j]
-sll  $t7, $t1, 2
-add  $t7, $s0, $t7
-lw   $t7, 0($t7)
-
-# vetor[i] <= vetor[j] equivale a !(vetor[j] < vetor[i])
-slt  $t5, $t7, $t6
-beq  $t5, $zero, condicao_verdadeira
-
-condicao_falsa:
-    # código quando a condição é falsa
-    j    fim_condicao
-
-condicao_verdadeira:
-    # código quando a condição é verdadeira
-
-fim_condicao:
 
 
 
