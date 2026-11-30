@@ -151,7 +151,25 @@ sw $t8, 0($t5)
 addi $t1, $t1, 1
 incrementa k:
 addi $t4, $t4, 1
-j intercala for
+
+intercala_fim_for:
+
+addi $t5, $zero, 0             #define k como zero
+
+j intercala_for2:
+
+intercala_for2:
+
+#abre segundo for            
+slt $t6, $t5, $t3                      #compara se k < tamanho (condição do for) se sim coloca 1 no $t6
+beq $t6, $zero, intercala_retorno      #Se o $t6 for 1 ele continua no for, se for 0 vai pra intercala_retorno
+
+addi $t5, $t5, 1
+
+j intercala_for2
+
+intercala_retorno:
+jr $ra
 
 
 
