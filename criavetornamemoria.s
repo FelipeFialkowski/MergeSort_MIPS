@@ -156,7 +156,7 @@ intercala_fim_for:
 
 addi $t5, $zero, 0             #define k como zero
 
-j intercala_for2:
+j intercala_for2
 
 intercala_for2:
 
