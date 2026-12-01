@@ -214,3 +214,29 @@ intercala_fim_for2:
   jr $ra
 
 fim:
+
+  addi $t0, $zero, 0     # i = 0
+  addi $t1, $zero, 7     # tamanho do vetor
+
+imprime_for:
+
+  slt $t2, $t0, $t1      # i < 7 
+  beq $t2, $zero, imprime_fim #if sim imprimiu todos valores e acaba o programa
+
+  sll $t3, $t0, 2        # multiplica por 4
+  add $t3, $s0, $t3      # endereco de vetor[i]
+  lw  $a0, 0($t3)        # a0 = vetor[i]
+
+  addi $v0, $zero, 1     # syscall 1: imprimir numero
+  syscall
+
+  addi $a0, $zero, 32    # colocar espaço como parametro
+  addi $v0, $zero, 11    # syscall 11: imprime espaço
+  syscall
+
+  addi $t0, $t0, 1       # i++
+  j imprime_for
+
+imprime_fim:
+
+  syscall
