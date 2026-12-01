@@ -120,7 +120,7 @@ intercala_for:
   # intercala if1
   # verifica j > fim, slt faz  1 se a < b
   slt $t5, $t2, $t1
-  beq $t5, $zero, escolhe_esquerda
+  bne $t5, $zero, escolhe_esquerda
 
 verifica_if_dois:
 
@@ -137,15 +137,15 @@ verifica_if_dois:
   # recuperando valor de v[j]
   sll $t7, $t1, 2
   add $t7, $s0, $t7
-  lw $t7, 0($t7) # t7 recebe valor de j
+  lw $t8, 0($t7) # t8 recebe valor de j
   
   # vetor[j] < vetor[i]
-  slt $t9, $t7, $t6
-  bne $t9, $zero, escolhedireita # if
-  j escolheesquerda # else
+  slt $t9, $t8, $t6
+  bne $t9, $zero, escolhe_direita # if
+  j escolhe_esquerda # else
 
 
-escolhedireita:  #vetorAux[k] = vetor[i]; i++;
+escolhe_esquerda:  #vetorAux[k] = vetor[i]; i++;
 
   # acessa auxiliar
   sll $t5, $t4, 2
@@ -156,7 +156,7 @@ escolhedireita:  #vetorAux[k] = vetor[i]; i++;
   addi $t0, $t0, 1
   j incrementa_k
 
-escolheesquerda: vetorAux[k] = vetor[j]; j++;
+escolhe_direita: #vetorAux[k] = vetor[j]; j++;
 
   # mesma coisa mas mas usando j ao inves de i
   # acessa auxiliar[k]
@@ -167,16 +167,21 @@ escolheesquerda: vetorAux[k] = vetor[j]; j++;
   #avança j
   addi $t1, $t1, 1
   
-  incrementa_k:
-    addi $t4, $t4, 1
+incrementa_k:
 
-  j intercala_for
+    addi $t4, $t4, 1
+    j intercala_for
+
+intercala_fim_for:
+
+    addi $t4, $zero, 0  # k = 0 novamente
+    j intercala_for_2
 
 # abrindo for_2 (int k = 0; k < tamanho; k++)
 intercala_for_2:
 
   slt $t5, $t4, $t3
-  beq $t5, $zero, intercala_fim_for_2
+  beq $t5, $zero, intercala_fim_for2
   
   lw  $t9, 0($fp)      # recupera inicio
   add $t9, $t9, $t4    # índice inicio + k
@@ -191,6 +196,11 @@ intercala_for_2:
   lw  $t6, 0($t5)      
   sw  $t6, 0($t9)   
   
-  j fim
+  addi $t4, $t4, 1
+  j intercala_for_2
+
+intercala_fim_for2:
+
+  jr $ra
 
 fim:
