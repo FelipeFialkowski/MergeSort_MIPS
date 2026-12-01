@@ -105,7 +105,7 @@ retorno:
 intercala:
 
   addi $t0, $a0, 0   # i = inicio
-  addi  $t1, $a1, 1  # j = meio
+  addi  $t1, $a1, 1  # j = meio + 1
   addi $t2, $a2, 0   # ultimo indice
   sub $t3, $t2, $t0  # ultimo - inicio
   addi $t3, $t3, 1   # ultimo - inicio + 1
@@ -147,6 +147,11 @@ verifica_if_dois:
 
 escolhe_esquerda:  #vetorAux[k] = vetor[i]; i++;
 
+  # carrega vetor[i]
+  sll $t5, $t0, 2
+  add $t5, $s0, $t5
+  lw  $t6, 0($t5)
+
   # acessa auxiliar
   sll $t5, $t4, 2
   add $t5, $s1, $t5
@@ -157,6 +162,11 @@ escolhe_esquerda:  #vetorAux[k] = vetor[i]; i++;
   j incrementa_k
 
 escolhe_direita: #vetorAux[k] = vetor[j]; j++;
+
+  # carrega vetor[j]
+  sll $t5, $t1, 2
+  add $t5, $s0, $t5
+  lw  $t8, 0($t5)
 
   # mesma coisa mas mas usando j ao inves de i
   # acessa auxiliar[k]
