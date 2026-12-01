@@ -9,7 +9,7 @@ void intercala(int *vetor, int inicio, int meio, int fim) {
     int vetorAux[tamanho];
 
     for (int k = 0; k < tamanho; k++) {
-        if (j > fim || (i <= meio && vetor[i] <= vetor[j])) {
+        if (j > fim || (i <= meio && vetor[i] >= vetor[j])) {
             vetorAux[k] = vetor[i];
             i++;
         } else {
