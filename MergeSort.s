@@ -140,7 +140,7 @@ verifica_if_dois:
   lw $t8, 0($t7) # t8 recebe valor de j
   
   # vetor[j] < vetor[i]
-  slt $t9, $t8, $t6
+  slt $t9, $t6, $t8
   bne $t9, $zero, escolhe_direita # if
   j escolhe_esquerda # else
 
