@@ -2,19 +2,8 @@ Neste repositório vamos guardar os arquivos do código-fonte e do relatório do
 
 ```text
 MergeSort_MIPS/
-├── merge_sort.s
+├── MergeSort.s
+├── mergeSort.c
 └── README.md
 ```
-
-Instruções para baixar o SPIM e rodar o código no Linux:  
-
-sudo apt update  
-sudo apt install spim  
-
-Depois de baixar o spim e abrir a pasta do arquivo, para rodar o programa:  
-
-spim  
-load "merge_sort.s"  
-run   
-
-Para ver mais funções digite ? 
+Para fazer nosso codigo em assembly usamos por base o codigo do mergesort em C que está nesse repositorio, e testamos ele no simulador mips apresentado em sala de aula.
